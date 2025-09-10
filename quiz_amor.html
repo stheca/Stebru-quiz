@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>💖 Quiz do Amor 💖</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #ffd6e7;
+      color: #8B0A50;
+    }
+    .quiz-box {
+      background: white;
+      padding: 20px;
+      margin: 50px auto;
+      width: 90%;
+      max-width: 400px;
+      border-radius: 15px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+    }
+    button {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 12px;
+      background-color: #ffb6c1;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #ff69b4;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-box">
+    <h2 id="pergunta"></h2>
+    <div id="opcoes"></div>
+  </div>
+
+  <script>
+    const perguntas = [
+      ["1 - Quando voltamos a nos falar?", ["04/07/2025", "08/04/2025", "04/08/2025"], "C"],
+      ["2 - O que vocês comeram no primeiro dia que se viram?", ["Mocotó", "Podrão", "Sushi"], "B"],
+      ["3 - Qual será o provável nome da filha de vocês?", ["Júlia Caroline Hora França", "Maria Júlia Hora França", "Bruna Caroline Hora França"], "A"],
+      ["4 - Qual a data que você pediu ela em namoro?", ["16/08/2025", "14/08/2025", "08/08/2025"], "B"],
+      ["5 - Se deixasse, ela casaria com você:", ["em 2026", "amanhã", "ontem"], "C"],
+      ["6 - Ela é:", ["Completamente apaixonada por você", "Louca por você", "Todas as opções acima"], "C"]
+    ];
+
+    const mensagem = `💖 Amor, faz um mês que eu te disse o primeiro sim! 💖\n
+Faz um mês você me tornou a mulher mais feliz desse mundo! Te amar é um privilégio.\n
+Deus nos fez um para o outro, por isso nos reencontramos!\n
+Agradeço a Deus todos os dias por ter quem eu amo ao meu lado, e peço a Ele que faça de nós exemplos de casal!\n
+Eu quero uma vida inteira ao seu lado! É com você que quero casar, ter filhos, e criar nossos cachorros!\n
+É você, e sempre vai ser você!\n
+Bruno Fellipe França Santos, Eu te amo para sempre 💕\n
+Feliz um mês para nós, de muitos e muitos meses/anos que teremos ♥️`;
+
+    let atual = 0, pontos = 0;
+
+    function mostrarPergunta() {
+      if (atual >= perguntas.length) {
+        if (pontos === perguntas.length) {
+          alert(mensagem);
+        } else {
+          alert("💔 Você não acertou todas as perguntas...\nTente novamente para desbloquear a mensagem especial!");
+        }
+        location.reload(); // reinicia o jogo
+        return;
+      }
+
+      document.getElementById("pergunta").textContent = perguntas[atual][0];
+      const opcoes = document.getElementById("opcoes");
+      opcoes.innerHTML = "";
+
+      perguntas[atual][1].forEach((texto, i) => {
+        const botao = document.createElement("button");
+        botao.textContent = `${String.fromCharCode(65+i)}) ${texto}`;
+        botao.onclick = () => verificar(i);
+        opcoes.appendChild(botao);
+      });
+    }
+
+    function verificar(escolha) {
+      if (String.fromCharCode(65+escolha) === perguntas[atual][2]) {
+        pontos++;
+      }
+      atual++;
+      mostrarPergunta();
+    }
+
+    mostrarPergunta();
+  </script>
+</body>
+</html>
